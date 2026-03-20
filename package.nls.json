@@ -1,0 +1,7 @@
+{
+    "displayName": "Fish Reader",
+    "description": "用于摸鱼看书的插件",
+    "fish-cmd-start.title": "Fish Start",
+    "fish-cmd-exit.title": "Fish Exit",
+    "fish-cmd-jump.title": "Fish Jump"
+}

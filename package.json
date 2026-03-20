@@ -1,0 +1,103 @@
+{
+  "name": "fishReader",
+  "displayName": "fishReader",
+  "description": "摸鱼看书",
+  "version": "1.0.1",
+  "publisher": "zhiyual",
+  "engines": {
+    "vscode": "^1.68.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "fish.start",
+        "title": "%fish-cmd-start.title%"
+      },
+      {
+        "command": "fish.exit",
+        "title": "%fish-cmd-exit.title%"
+      },
+      {
+        "command": "fish.jump",
+        "title": "%fish-cmd-jump.title%"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "fish.nextPage",
+        "key": "alt+right",
+        "mac": "alt+right"
+      },
+      {
+        "command": "fish.lastPage",
+        "key": "alt+left",
+        "mac": "alt+letf"
+      },
+      {
+        "command": "fish.boss",
+        "key": "alt+down",
+        "mac": "alt+down"
+      }
+    ],
+    "configuration": [
+      {
+        "title": "FishReader",
+        "properties": {
+          "fish.setLineChar": {
+            "type": "number",
+            "default": 50,
+            "description": "单行最大字符数"
+          },
+          "fish.setPageLine": {
+            "type": "number",
+            "default": 5,
+            "description": "单页最大行数"
+          },
+          "fish.setReadModel": {
+            "type": "number",
+            "default": 1,
+            "markdownDescription": "修改阅读模式\n\n`修改后fishReader会自动关闭，需要重新打开。`",
+            "enum": [1,2],
+            "enumDescriptions": [
+              "使用Output窗口阅读",
+              "插入当前文档的空白行阅读"
+            ],
+            "enumItemLabels": [
+              "Output",
+              "Empty Line"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.68.0",
+    "@types/glob": "^8.1.0",
+    "@types/mocha": "^10.0.1",
+    "@types/node": "16.x",
+    "@typescript-eslint/eslint-plugin": "^5.56.0",
+    "@typescript-eslint/parser": "^5.56.0",
+    "eslint": "^8.36.0",
+    "glob": "^8.1.0",
+    "mocha": "^10.2.0",
+    "typescript": "^4.9.5",
+    "@vscode/test-electron": "^2.3.0"
+  },
+  "repository": {
+    "url": "https://gitee.com/zhiyual/fish-reader.git"
+  }
+}
