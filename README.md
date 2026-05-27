@@ -1,5 +1,4 @@
 <h1 align="center">Fish Reader</h1>
-<p align="center">autho by —远远GOGOGO</p>
 
 ---
 
